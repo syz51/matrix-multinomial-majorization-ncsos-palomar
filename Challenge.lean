@@ -20,7 +20,7 @@ These six theorems represent the headline raw-Mathlib results from:
   Jordan-Split Sum-of-Squares Inequalities*, Zenodo Preprint (2026),
   `doi:10.5281/zenodo.24864984` (Concept DOI `10.5281/zenodo.24864983`),
 building on R. Kumar and R. Meka (`arXiv:2611.33774v1`, Nov 2026) and
-T. Zhang (*Linear Algebra Appl.* **755**, 2026, 42–57, `doi:10.1016/j.laa.2026.10.036`,
+T. Zhang (*Linear Algebra Appl.* **755**, 2027, online 2026, 42–57, `doi:10.1016/j.laa.2026.10.036`,
 `arXiv:2601.07286v1`).
 -/
 
@@ -171,7 +171,7 @@ theorem nilpotent_real_part_barrier :
 and for non-commuting `A, B` and all odd `2n + 1 ≥ 5`, `(A + B)^{2n+1} ≺_w R_{2n+1}(A, B) ↔ Re tr(A + B) ≥ 0`.
 (ii) On `3 × 3` strictly positive definite matrices, there exist explicit `A, B > 0` with simple-spectrum
 `A + B = diag(6, 299/50, 2)` for which `R_k(A, B) - (A + B)^k` (`k = 5, 6`) admits NO commutator-plus-SOS
-decomposition of Zhang (*Linear Algebra Appl.* **755**, 2026) eq. (5.1). -/
+decomposition of Zhang (*Linear Algebra Appl.* **755**, 2027; online 2026) eq. (5.1). -/
 theorem zhang_conj55_d2_and_refutation :
     (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ}, A.IsHermitian → B.IsHermitian → ∀ (n : ℕ),
       let R2n : Matrix (Fin 2) (Fin 2) ℂ :=

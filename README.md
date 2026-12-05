@@ -26,7 +26,7 @@ For the complete LaTeX manuscript, 60-digit FLINT/SymPy cross-check suite, and a
 ## Mathematical Context & Sources
 
 - **Companion preprint:** Y. Sun, *Noncommutative Matrix Multinomial Bounds, Spectral Majorization, and Exact Jordan-Split Sum-of-Squares Inequalities*, Zenodo Preprint (`v1.0.0`, 5 December 2026), [`doi:10.5281/zenodo.24864984`](https://doi.org/10.5281/zenodo.24864984) (Concept DOI [`10.5281/zenodo.24864983`](https://doi.org/10.5281/zenodo.24864983)).
-- **Background:** T. Zhang, *Weak majorization inequalities for the cubic and quartic coefficients of* $`e^{(A+B)t}`$ *versus* $`e^{At} e^{Bt}`$, *Linear Algebra Appl.* **755** (2026), 42–57, [`doi:10.1016/j.laa.2026.10.036`](https://doi.org/10.1016/j.laa.2026.10.036) (`arXiv:2601.07286v1`).
+- **Background:** T. Zhang, *Weak majorization inequalities for the cubic and quartic coefficients of* $`e^{(A+B)t}`$ *versus* $`e^{At} e^{Bt}`$, *Linear Algebra Appl.* **755** (2027; online 2026), 42–57, [`doi:10.1016/j.laa.2026.10.036`](https://doi.org/10.1016/j.laa.2026.10.036) (`arXiv:2601.07286v1`).
 - **Background:** R. Kumar and R. Meka, *A Non-Commutative Binomial Theorem, Extensions, and Applications*, [`arXiv:2611.33774v1`](https://arxiv.org/abs/2611.33774v1) [math.FA] (25 November 2026).
 
 ## Repository Map

@@ -66,7 +66,7 @@ sources:
       - "Teng Zhang"
     id: "doi:10.1016/j.laa.2026.10.036"
     type: "paper"
-    location: "Linear Algebra and its Applications 755 (2026), 42–57; arXiv:2601.07286v1"
+    location: "Linear Algebra and its Applications 755 (2027; online 2026), 42–57; arXiv:2601.07286v1"
     relationship: "background"
     note: >-
       Primary background source posing Conjecture 5.5 (higher-degree weak majorization
@@ -228,7 +228,7 @@ alignment:
         non-commuting 2 × 2 Hermitian A, B and all odd 2n + 1 ≥ 5, and exhibits explicit
         3 × 3 strictly positive definite A, B with A + B = diag(6, 299/50, 2) for which
         R_k(A, B) - (A + B)^k (k = 5, 6) admits no commutator-plus-SOS decomposition of
-        Zhang (LAA 755, 2026) eq. (5.1).
+        Zhang (LAA 755, 2027; online 2026) eq. (5.1).
 
 acknowledgements: >-
   Mathlib (leanprover-community/mathlib4 v4.36.0), Lean 4 FRO verification tooling

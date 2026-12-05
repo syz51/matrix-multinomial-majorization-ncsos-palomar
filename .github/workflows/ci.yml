@@ -86,7 +86,7 @@ jobs:
           build: false
       - name: Strict zero-warning, zero-sorry build of MatrixInequalities and Solution
         run: lake build --wfail MatrixInequalities Solution
-      - name: Build Challenge (deliberate sorry surface)
+      - name: Build Challenge (proof-free statement surface with by sorry)
         run: lake build Challenge
       - name: Bundled C++ kernel replay (leanchecker & leanchecker-paranoid)
         run: |
