@@ -21,10 +21,13 @@ project:
     nonzero 2 × 2 PSD A and Hermitian B, versus an explicit 3 × 3 witness achieving
     < 832/10000); and
     (5) complete 2 × 2 resolution of Zhang's Conjecture 5.5 (all even degrees unconditionally;
-    all odd degrees 2n + 1 ≥ 5 if and only if Re tr(A + B) ≥ 0) together with an explicit
-    3 × 3 strictly positive definite pair with simple-spectrum A + B = diag(6, 299/50, 2)
-    refuting the commutator-plus-SOS decomposition of Zhang's Proposition 5.1 and
-    Theorem 5.3 (eq. 5.1) for degrees k = 5 and k = 6.
+    for noncommuting 2 × 2 Hermitian pairs A B ≠ B A and all odd degrees 2n + 1 ≥ 5,
+    (A + B)^{2n+1} ≺_w R_{2n+1}(A, B) holds if and only if Re tr(A + B) ≥ 0, while commuting
+    pairs satisfy R_k(A, B) = (A + B)^k and hence equality in weak majorization at every
+    degree regardless of trace sign) together with an explicit 3 × 3 strictly positive
+    definite pair with simple-spectrum A + B = diag(6, 299/50, 2) ruling out the
+    higher-degree (k = 5, 6) extension of Zhang's double-commutator-plus-sum-of-squares
+    decomposition template (from Proposition 5.1 / Theorem 5.3, eq. 5.1).
     This repository packages the Lean v4.36.0 module-system formalization of these five
     zero-custom-definition headline theorems from the companion Zenodo preprint
     (doi:10.5281/zenodo.24864984; full 50-theorem v1.0.0 repository linked in
@@ -68,11 +71,17 @@ sources:
     relationship: "background"
     note: >-
       Primary background source posing Conjecture 5.5 (higher-degree weak majorization
-      (A + B)^k ≺_w R_k(A, B)) and the commutator-plus-SOS decomposition mechanism of
-      Proposition 5.1 and Theorem 5.3 (eq. 5.1). Theorem 5 in Challenge.lean completely
-      resolves Conjecture 5.5 in dimension 2 (refuting the odd-degree k ≥ 5 claim whenever
-      Re tr(A + B) < 0 and proving necessity and sufficiency) and refutes eq. (5.1) for
-      k = 5, 6 on an explicit 3 × 3 strictly positive definite pair.
+      (A + B)^k ≺_w R_k(A, B)) and proving the cubic and quartic cases via the
+      double-commutator-plus-sum-of-squares decomposition mechanism of Proposition 5.1 and
+      Theorem 5.3 (eq. 5.1). Theorem 5 in Challenge.lean completely resolves Conjecture 5.5
+      in dimension 2: even degrees hold unconditionally, commuting pairs give exact equality
+      R_k(A, B) = (A + B)^k in weak majorization at every degree, and for noncommuting
+      2 × 2 Hermitian pairs (A B ≠ B A) at all odd degrees 2n + 1 ≥ 5 the weak majorization
+      holds if and only if Re tr(A + B) ≥ 0 (refuting the unrestricted odd-degree claim when
+      Re tr(A + B) < 0). Theorem 5 also exhibits an explicit 3 × 3 strictly positive definite
+      pair ruling out the higher-degree (k = 5, 6) extension of Zhang's
+      double-commutator-plus-sum-of-squares decomposition template (without contradicting the
+      cubic or quartic results of Proposition 5.1 and Theorem 5.3).
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "A Non-Commutative Binomial Theorem, Extensions, and Applications"
@@ -111,8 +120,11 @@ status:
     theorems in Challenge.lean (trinomial 8/9 + 2 × 2 sharpness, 4-matrix multinomial
     13/16 + 2 × 2 sharpness, exact sextic c₃* = (73 − 13√13)/54 + 2 × 2 sharpness,
     all-dimension octic 831/10000 and decic 69/10000 bounds + unconstrained 3 × 3 < 2 × 2
-    octic separation, and full 2 × 2 resolution of Zhang Conjecture 5.5 + 3 × 3 SPD
-    refutation of Zhang Proposition 5.1 / Theorem 5.3 for k = 5, 6). Supporting lemmas
+    octic separation, and full 2 × 2 resolution of Zhang Conjecture 5.5 (even degrees
+    unconditionally; noncommuting Hermitian pairs at odd degrees 2n + 1 ≥ 5 iff
+    Re tr(A + B) ≥ 0; commuting pairs give equality at every degree) + explicit 3 × 3 SPD
+    witnesses ruling out the higher-degree (k = 5, 6) extension of Zhang's
+    double-commutator-plus-sum-of-squares decomposition template (eq. 5.1)). Supporting lemmas
     such as the nilpotent real-part barrier (MatrixInequalities/NilpotentBarrier.lean)
     remain in the proof library rather than in Challenge.lean. Not duplicated in this
     Palomar snapshot: the Schatten S_p contraction parallelogram, Ky Fan Hermitian sandwich
@@ -209,17 +221,19 @@ alignment:
         Proves all-dimension lower bounds 831/10000 (octic) and 69/10000 (decic), the
         unconstrained 2 × 2 lower bound > 877/10000 for all nonzero PSD A and arbitrary
         Hermitian B, and an explicit 3 × 3 PSD/Hermitian pair achieving < 832/10000.
-    - source: "Sun (2026), Theorem 3 (d = 2 resolution of Zhang Conj. 5.5 & 3 × 3 refutation of Zhang Prop. 5.1 / Thm. 5.3)"
+    - source: "Sun (2026), Theorem 3 (d = 2 resolution of Zhang Conj. 5.5 & 3 × 3 obstruction to higher-degree extension of Zhang eq. (5.1))"
       lean: "MatrixInequalities.Headline.zhang_conj55_d2_and_refutation"
       module: "Solution"
       status: "proved"
       note: >-
         Proves unconditional 2 × 2 weak majorization (A + B)^{2n} ≺_w R_{2n}(A, B) for all
-        n, exact equivalence (A + B)^{2n+1} ≺_w R_{2n+1}(A, B) ↔ Re tr(A + B) ≥ 0 for
-        non-commuting 2 × 2 Hermitian A, B and all odd 2n + 1 ≥ 5, and exhibits explicit
-        3 × 3 strictly positive definite A, B with A + B = diag(6, 299/50, 2) for which
-        R_k(A, B) - (A + B)^k (k = 5, 6) admits no commutator-plus-SOS decomposition of
-        Zhang (LAA 755, 2027; online 2026) eq. (5.1).
+        n, and exact equivalence (A + B)^{2n+1} ≺_w R_{2n+1}(A, B) ↔ Re tr(A + B) ≥ 0 for
+        noncommuting 2 × 2 Hermitian pairs (A B ≠ B A) at all odd degrees 2n + 1 ≥ 5
+        (commuting Hermitian pairs satisfy R_k(A, B) = (A + B)^k and thus equality in weak
+        majorization at every degree regardless of trace sign). Also exhibits explicit 3 × 3
+        strictly positive definite A, B with A + B = diag(6, 299/50, 2) ruling out the
+        higher-degree (k = 5, 6) extension of Zhang's double-commutator-plus-sum-of-squares
+        decomposition template (from LAA 755, 2027; online 2026, eq. 5.1).
 
 acknowledgements: >-
   Mathlib (leanprover-community/mathlib4 v4.36.0), Lean 4 FRO verification tooling

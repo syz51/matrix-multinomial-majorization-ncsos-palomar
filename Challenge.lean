@@ -153,12 +153,15 @@ theorem octic_decic_and_dimension_drop :
         (832 / 10000 : ℝ) * ((A4 * A4).trace).re) := by
   sorry
 
-/-- **Theorem 5 (Full `d = 2` Resolution of Zhang Conj. 5.5 & `3 × 3` SPD Refutation of Zhang Prop. 5.1 / Thm. 5.3):**
-(i) On `2 × 2` Hermitian matrices, `(A + B)^{2n} ≺_w R_{2n}(A, B)` unconditionally for all `n`,
-and for non-commuting `A, B` and all odd `2n + 1 ≥ 5`, `(A + B)^{2n+1} ≺_w R_{2n+1}(A, B) ↔ Re tr(A + B) ≥ 0`.
+/-- **Theorem 5 (Full `d = 2` Resolution of Zhang Conj. 5.5 & `3 × 3` Obstruction to Higher-Degree Extension of Zhang eq. (5.1)):**
+(i) On `2 × 2` Hermitian matrices, `(A + B)^{2n} ≺_w R_{2n}(A, B)` unconditionally for all `n`.
+Commuting pairs satisfy `R_k(A, B) = (A + B)^k` (hence equality in weak majorization at every
+degree regardless of trace sign), whereas for **noncommuting** `2 × 2` Hermitian pairs
+(`A * B ≠ B * A`) and all odd `2n + 1 ≥ 5`, `(A + B)^{2n+1} ≺_w R_{2n+1}(A, B) ↔ Re tr(A + B) ≥ 0`.
 (ii) On `3 × 3` strictly positive definite matrices, there exist explicit `A, B > 0` with simple-spectrum
-`A + B = diag(6, 299/50, 2)` for which `R_k(A, B) - (A + B)^k` (`k = 5, 6`) admits NO commutator-plus-SOS
-decomposition of Zhang (*Linear Algebra Appl.* **755**, 2027; online 2026) eq. (5.1). -/
+`A + B = diag(6, 299/50, 2)` ruling out the higher-degree (`k = 5, 6`) extension of Zhang's
+double-commutator-plus-sum-of-squares decomposition template (*Linear Algebra Appl.* **755**,
+2027; online 2026, eq. 5.1). -/
 theorem zhang_conj55_d2_and_refutation :
     (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ}, A.IsHermitian → B.IsHermitian → ∀ (n : ℕ),
       let R2n : Matrix (Fin 2) (Fin 2) ℂ :=
