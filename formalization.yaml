@@ -1,0 +1,236 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Noncommutative Matrix Multinomial Bounds, Zhang's Majorization Conjectures, and Exact Jordan-Split NC-SOS Inequalities"
+  description: >-
+    End-to-end Lean 4 / Mathlib formalization of six flagship finite-dimensional complex
+    matrix inequalities, sharpness witnesses, and refutations stated directly in raw Mathlib
+    primitives with zero custom definitions in Challenge.lean:
+    (1) the sharp 8/9 ordered quartic noncommutative trinomial lower bound for arbitrary
+    positive semidefinite (PSD) matrices A, B, C with exact 2 × 2 Mercedes-Benz qubit POVM
+    attainment;
+    (2) the sharp 13/16 ordered quartic 4-matrix multinomial lower bound for arbitrary PSD
+    matrices A, B, C, D with exact 2 × 2 planar 4-gon POVM attainment (proved via an exact
+    11-orbit, 33-norm integer noncommutative sum-of-squares identity);
+    (3) the exact sharp sextic Jordan-split NC-SOS constant c₃* = (73 − 13√13)/54 for
+    ‖(A + iB)³‖_F² ≥ c₃* Re tr(A⁶) over all PSD A and Hermitian B, with exact 2 × 2
+    attainment;
+    (4) all-dimension octic (831/10000) and decic (69/10000) NC-SOS lower bounds together
+    with an unconstrained strict n = 3 < n = 2 octic dimension drop (> 877/10000 for all
+    nonzero 2 × 2 PSD A and Hermitian B, versus an explicit 3 × 3 witness achieving
+    < 832/10000);
+    (5) the sharp all-order nilpotent real-part barrier (U^r = 0 and I + U + Uᴴ ≥ 0 imply
+    I + U + Uᴴ ≤ r I, attained for every r ≥ 1); and
+    (6) complete 2 × 2 resolution of Zhang's Conjecture 5.5 (all even degrees unconditionally;
+    all odd degrees 2n + 1 ≥ 5 if and only if Re tr(A + B) ≥ 0) together with an explicit
+    3 × 3 strictly positive definite pair with simple-spectrum A + B = diag(6, 299/50, 2)
+    refuting the commutator-plus-SOS decomposition of Zhang's Proposition 5.1 and
+    Theorem 5.3 (eq. 5.1) for degrees k = 5 and k = 6.
+    This repository packages the Lean v4.36.0 module-system formalization of these six
+    zero-custom-definition headline theorems from the companion Zenodo preprint
+    (doi:10.5281/zenodo.24864984; full 50-theorem v1.0.0 repository linked in
+    related_formalizations).
+  authors:
+    - name: "Yizhe Sun"
+      github: "syz51"
+      orcid: "0009-0005-6505-5461"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Yizhe Sun"
+      github: "syz51"
+      orcid: "0009-0005-6505-5461"
+
+classification:
+  arxiv: ["math.FA", "math.RA"]
+  msc2020: ["15A45", "15A42", "15B48", "47A63", "90C22"]
+
+sources:
+  - title: "Noncommutative Matrix Multinomial Bounds, Spectral Majorization, and Exact Jordan-Split Sum-of-Squares Inequalities"
+    authors:
+      - name: "Yizhe Sun"
+        orcid: "0009-0005-6505-5461"
+    id: "doi:10.5281/zenodo.24864984"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24864984 (Concept DOI: https://doi.org/10.5281/zenodo.24864983)"
+    relationship: "formalizes"
+    note: >-
+      Companion Zenodo preprint (v1.0.0, 5 December 2026) by the same author, developed
+      jointly with the Lean 4 formalization. The six compared declarations in Challenge.lean
+      formalize the raw-Mathlib flagship results of Theorems 1, 3, and 4 of this preprint
+      with exact rational and algebraic constants and zero custom definitions.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Weak majorization inequalities for the cubic and quartic coefficients of e^{(A+B)t} versus e^{At} e^{Bt}"
+    authors:
+      - "Teng Zhang"
+    id: "doi:10.1016/j.laa.2026.10.036"
+    type: "paper"
+    location: "Linear Algebra and its Applications 755 (2026), 42–57; arXiv:2601.07286v1"
+    relationship: "background"
+    note: >-
+      Primary background source posing Conjecture 5.5 (higher-degree weak majorization
+      (A + B)^k ≺_w R_k(A, B)) and the commutator-plus-SOS decomposition mechanism of
+      Proposition 5.1 and Theorem 5.3 (eq. 5.1). Theorem 6 in Challenge.lean completely
+      resolves Conjecture 5.5 in dimension 2 (refuting the odd-degree k ≥ 5 claim whenever
+      Re tr(A + B) < 0 and proving necessity and sufficiency) and refutes eq. (5.1) for
+      k = 5, 6 on an explicit 3 × 3 strictly positive definite pair.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A Non-Commutative Binomial Theorem, Extensions, and Applications"
+    authors:
+      - "Ravi Kumar"
+      - "Raghu Meka"
+    id: "arXiv:2611.33774v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.33774v1"
+    relationship: "background"
+    note: >-
+      Primary background source establishing the noncommutative binomial trace inequality
+      for Hermitian and PSD matrices. Theorems 1–5 in Challenge.lean establish sharp
+      multinomial lower bounds for m = 3 (8/9) and m = 4 (13/16) PSD matrices, the sharp
+      all-order nilpotent real-part barrier, and the exact sextic/octic/decic Jordan-split
+      NC-SOS hierarchy for ‖(A + iB)^r‖_F² versus Re tr(A^{2r}).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/syz51/matrix-multinomial-majorization-ncsos"
+    relationship: "adapts"
+    note: >-
+      Canonical v1.0.0 companion repository (commit 8bd5bff5ea2ad1089acafdf912a2865d53b5b172,
+      archived at Zenodo DOI 10.5281/zenodo.24864984 / Concept DOI 10.5281/zenodo.24864983),
+      containing the LaTeX manuscript, 60-digit FLINT/SymPy cross-check suite, and all 50
+      comparator-checked theorems (including Schatten S_p contraction parallelogram, Ky Fan
+      Hermitian sandwich majorization, exponential majorization chain, and the all-m planar
+      m-gon law). This Palomar repository ports the 20 pure-Mathlib proof modules backing
+      the six raw-Mathlib flagship theorems to Lean v4.36.0's module system with a clean
+      root-level Apache-2.0 layout.
+
+status:
+  scope: >-
+    Formalized and verified by Comparator here: all six zero-custom-definition flagship
+    theorems in Challenge.lean (trinomial 8/9 + 2 × 2 sharpness, 4-matrix multinomial
+    13/16 + 2 × 2 sharpness, exact sextic c₃* = (73 − 13√13)/54 + 2 × 2 sharpness,
+    all-dimension octic 831/10000 and decic 69/10000 bounds + unconstrained 3 × 3 < 2 × 2
+    octics separation, all-order nilpotent real-part barrier + sharpness for all r ≥ 1,
+    and full 2 × 2 resolution of Zhang Conjecture 5.5 + 3 × 3 SPD refutation of Zhang
+    Proposition 5.1 / Theorem 5.3 for k = 5, 6). Not duplicated in this Palomar snapshot:
+    the Schatten S_p contraction parallelogram, Ky Fan Hermitian sandwich majorization,
+    exponential majorization chain, all-m planar m-gon law, and 60-digit FLINT/SymPy
+    numerical illustrations, all of which are formally proved and archived in the companion
+    50-theorem v1.0.0 repository syz51/matrix-multinomial-majorization-ncsos@8bd5bff5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Automated mathematical research, Lean 4 formalization, Python/FLINT numerical
+        cross-checking, isolated adversarial AI referee audits, and 5-kernel verification
+        orchestrated by the human author using Gemini 4 Neon via Antigravity.
+      cost:
+        wall_time: "multi-day research and formalization sprint (November–December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Apple Silicon machine plus Google Colab High-RAM CPU and GitHub Actions ubuntu-latest"
+      prompting_notes: >-
+        The human author conceived the research program, designed and engineered the
+        automated research and multi-kernel verification workflow, chose the publication
+        scope, and directed the AI agents. The agents performed the mathematical
+        derivations, literature checks, Lean 4 proofs, and isolated referee audits.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author holds sole authorship and responsibility for the release and its
+    formal-verification pipeline, and did not independently hand-verify every mathematical
+    proof step on paper. Mathematical soundness rests on end-to-end machine checking of
+    every advertised theorem directly from standard Mathlib definitions across five
+    independent Lean 4 kernels in three programming languages (Lean C++ kernel /
+    leanchecker / leanchecker-paranoid, Rust nanoda_bin, Rust con-ron, Lean con-leche,
+    and Lean digama0/lean4lean).
+
+fidelity:
+  divergences: >-
+    Zero mathematical weakenings. Standard Lean/Mathlib representational convention only:
+    Mathlib's IsHermitian.eigenvalues₀ indexes sorted eigenvalues from 0 to d - 1 via
+    Fin d (so the top eigenvalue is eigenvalues₀ 0 and the sum of the top two eigenvalues
+    is eigenvalues₀ 0 + eigenvalues₀ 1), whereas the manuscript uses 1-based indexing
+    λ₁ ≥ ⋯ ≥ λ_d. All constants in Challenge.lean are exact rational or radical
+    expressions (no floating-point approximations).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No external human peer review yet. Prior to this Palomar package, the companion
+    manuscript and full 50-theorem formalization underwent isolated adversarial AI Math
+    Referee audits and passed 5-kernel, 3-language verification in GitHub Actions on Lean
+    v4.36.0. Every declaration in Challenge.lean uses zero custom definitions so a human
+    mathematician can audit the statements directly against raw Mathlib primitives. This
+    Palomar snapshot passes scripts/check-lean-sources.py, scripts/validate-formalization.rb,
+    lake build --wfail, sandboxed lake comparator (Lean C++ kernel + Rust nanoda_bin +
+    Rust con-ron), Lean con-leche (--verified), and digama0/lean4lean --fresh Solution.
+
+alignment:
+  namespace: "MatrixInequalities.Headline"
+  statements:
+    - source: "Sun (2026), Theorem 1 (m = 3 sharp bound & Mercedes-Benz POVM attainment)"
+      lean: "MatrixInequalities.Headline.trinomial_eight_ninths"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        States both the universal all-dimension 8/9 ordered quartic trinomial lower bound
+        for arbitrary PSD A, B, C : Matrix n n ℂ and explicit 2 × 2 PSD attainment
+        (A + B + C = I₂, Re tr(S⁴) = 2, ordered sum = 16/9) directly in raw Mathlib.
+    - source: "Sun (2026), Theorem 1 (m = 4 sharp bound & planar 4-gon POVM attainment)"
+      lean: "MatrixInequalities.Headline.multinomial4_thirteen_sixteenths"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        States both the universal all-dimension 13/16 ordered quartic 4-matrix multinomial
+        lower bound for arbitrary PSD A, B, C, D : Matrix n n ℂ (proved via an exact
+        11-orbit, 33-norm integer NC-SOS identity) and explicit 2 × 2 PSD attainment
+        (A + B + C + D = 2 I₂, Re tr(S⁴) = 32, ordered sum = 26) directly in raw Mathlib.
+    - source: "Sun (2026), Theorem 4 (exact sextic Jordan-split constant c₃* & attainment)"
+      lean: "MatrixInequalities.Headline.sextic_jordan_exact_c3star"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves ((73 - 13√13)/54) Re tr(A⁶) ≤ ‖(A + iB)³‖_F² for all PSD A and Hermitian B
+        in arbitrary finite dimension n, plus exact 2 × 2 attainment with A ≠ 0.
+    - source: "Sun (2026), Theorem 4 (octic 831/10000, decic 69/10000 & unconstrained n = 3 < 2 drop)"
+      lean: "MatrixInequalities.Headline.octic_decic_and_dimension_drop"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves all-dimension lower bounds 831/10000 (octic) and 69/10000 (decic), the
+        unconstrained 2 × 2 lower bound > 877/10000 for all nonzero PSD A and arbitrary
+        Hermitian B, and an explicit 3 × 3 PSD/Hermitian pair achieving < 832/10000.
+    - source: "Sun (2026), Theorem 4 (all-order nilpotent real-part barrier & sharpness)"
+      lean: "MatrixInequalities.Headline.nilpotent_real_part_barrier"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves that U^r = 0 and I + U + Uᴴ ≥ 0 imply I + U + Uᴴ ≤ r I for every finite
+        dimension n and every r, and constructs an explicit r × r nilpotent matrix
+        attaining eigenvalue r on the all-ones vector for every r ≥ 1.
+    - source: "Sun (2026), Theorem 3 (d = 2 resolution of Zhang Conj. 5.5 & 3 × 3 refutation of Zhang Prop. 5.1 / Thm. 5.3)"
+      lean: "MatrixInequalities.Headline.zhang_conj55_d2_and_refutation"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves unconditional 2 × 2 weak majorization (A + B)^{2n} ≺_w R_{2n}(A, B) for all
+        n, exact equivalence (A + B)^{2n+1} ≺_w R_{2n+1}(A, B) ↔ Re tr(A + B) ≥ 0 for
+        non-commuting 2 × 2 Hermitian A, B and all odd 2n + 1 ≥ 5, and exhibits explicit
+        3 × 3 strictly positive definite A, B with A + B = diag(6, 299/50, 2) for which
+        R_k(A, B) - (A + B)^k (k = 5, 6) admits no commutator-plus-SOS decomposition of
+        Zhang (LAA 755, 2026) eq. (5.1).
+
+acknowledgements: >-
+  Mathlib (leanprover-community/mathlib4 v4.36.0), Lean 4 FRO verification tooling
+  (lake comparator, leanchecker, nanoda_bin, con-ron, con-leche), and Mario Carneiro's
+  lean4lean.

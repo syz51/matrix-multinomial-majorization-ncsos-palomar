@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MatrixInequalities.Headline.trinomial_eight_ninths",
+    "MatrixInequalities.Headline.multinomial4_thirteen_sixteenths",
+    "MatrixInequalities.Headline.sextic_jordan_exact_c3star",
+    "MatrixInequalities.Headline.octic_decic_and_dimension_drop",
+    "MatrixInequalities.Headline.nilpotent_real_part_barrier",
+    "MatrixInequalities.Headline.zhang_conj55_d2_and_refutation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
