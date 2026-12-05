@@ -11,11 +11,11 @@ public section
 /-!
 # Noncommutative Matrix Multinomial Bounds, Zhang's Majorization Conjectures, and Exact Jordan-Split NC-SOS Inequalities (`Challenge.lean`)
 
-Six self-contained flagship theorems stated **directly in raw Mathlib primitives**
+Five self-contained flagship theorems stated **directly in raw Mathlib primitives**
 (`Matrix.PosSemidef`, `Matrix.IsHermitian`, `Matrix.PosDef`, `Matrix.trace`, `Real.sqrt`,
 `IsHermitian.eigenvalues₀`) with **zero custom definitions** in the statement surface.
 
-These six theorems represent the headline raw-Mathlib results from:
+These five theorems represent the research-level raw-Mathlib flagship results from:
 - Y. Sun, *Noncommutative Matrix Multinomial Bounds, Spectral Majorization, and Exact
   Jordan-Split Sum-of-Squares Inequalities*, Zenodo Preprint (2026),
   `doi:10.5281/zenodo.24864984` (Concept DOI `10.5281/zenodo.24864983`),
@@ -153,20 +153,7 @@ theorem octic_decic_and_dimension_drop :
         (832 / 10000 : ℝ) * ((A4 * A4).trace).re) := by
   sorry
 
-/-- **Theorem 5 (All-Order Nilpotent Real-Part Barrier & Sharpness):**
-For every `r ≥ 1` and every `n × n` nilpotent matrix `U^r = 0` with `I + U + Uᴴ ≥ 0`,
-we have `I + U + Uᴴ ≤ r · I`, and the constant `r` is attained for every `r ≥ 1`. -/
-theorem nilpotent_real_part_barrier :
-    (∀ {n : Type*} [Fintype n] [DecidableEq n] {r : ℕ} {U : Matrix n n ℂ},
-      U ^ r = 0 → (1 + U + Uᴴ).PosSemidef →
-      ((r : ℂ) • (1 : Matrix n n ℂ) - (1 + U + Uᴴ)).PosSemidef) ∧
-    (∀ (r : ℕ), 1 ≤ r →
-      ∃ U : Matrix (Fin r) (Fin r) ℂ,
-        U ^ r = 0 ∧ (1 + U + Uᴴ).PosSemidef ∧
-        (1 + U + Uᴴ) *ᵥ (fun _ : Fin r => (1 : ℂ)) = (r : ℂ) • (fun _ : Fin r => (1 : ℂ))) := by
-  sorry
-
-/-- **Theorem 6 (Full `d = 2` Resolution of Zhang Conj. 5.5 & `3 × 3` SPD Refutation of Zhang Prop. 5.1 / Thm. 5.3):**
+/-- **Theorem 5 (Full `d = 2` Resolution of Zhang Conj. 5.5 & `3 × 3` SPD Refutation of Zhang Prop. 5.1 / Thm. 5.3):**
 (i) On `2 × 2` Hermitian matrices, `(A + B)^{2n} ≺_w R_{2n}(A, B)` unconditionally for all `n`,
 and for non-commuting `A, B` and all odd `2n + 1 ≥ 5`, `(A + B)^{2n+1} ≺_w R_{2n+1}(A, B) ↔ Re tr(A + B) ≥ 0`.
 (ii) On `3 × 3` strictly positive definite matrices, there exist explicit `A, B > 0` with simple-spectrum

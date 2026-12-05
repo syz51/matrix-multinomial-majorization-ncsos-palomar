@@ -11,6 +11,6 @@ public import MatrixInequalities.NCSOSWitnesses
 /-!
 # Matrix Inequalities — Proof Development Root
 
-Re-exports the zero-`sorry`, pure-Mathlib proof modules backing the six flagship
+Re-exports the zero-`sorry`, pure-Mathlib proof modules backing the five flagship
 theorems advertised in `Challenge.lean` and proved in `Solution.lean`.
 -/

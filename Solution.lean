@@ -7,7 +7,7 @@ public section
 /-!
 # Proved Solution (`Solution.lean`)
 
-Supplies zero-`sorry` proofs for all six flagship declarations in `Challenge.lean`
+Supplies zero-`sorry` proofs for all five flagship declarations in `Challenge.lean`
 using only the standard Lean axioms (`propext`, `Quot.sound`, `Classical.choice`).
 -/
 
@@ -136,18 +136,6 @@ theorem octic_decic_and_dimension_drop :
   have hw := MatrixInequalities.octic_3x3_matrix_upper_witness
   dsimp only at hw
   exact ⟨_, _, hw.1, hw.2.1, hw.2.2.2.2⟩
-
-theorem nilpotent_real_part_barrier :
-    (∀ {n : Type*} [Fintype n] [DecidableEq n] {r : ℕ} {U : Matrix n n ℂ},
-      U ^ r = 0 → (1 + U + Uᴴ).PosSemidef →
-      ((r : ℂ) • (1 : Matrix n n ℂ) - (1 + U + Uᴴ)).PosSemidef) ∧
-    (∀ (r : ℕ), 1 ≤ r →
-      ∃ U : Matrix (Fin r) (Fin r) ℂ,
-        U ^ r = 0 ∧ (1 + U + Uᴴ).PosSemidef ∧
-        (1 + U + Uᴴ) *ᵥ (fun _ : Fin r => (1 : ℂ)) = (r : ℂ) • (fun _ : Fin r => (1 : ℂ))) :=
-  ⟨fun hU hH => MatrixInequalities.nilpotent_real_part_barrier hU hH,
-   fun r hr => ⟨MatrixInequalities.upperOnesMatrix r,
-     MatrixInequalities.nilpotent_upper_ones_sharp_all_r hr⟩⟩
 
 theorem zhang_conj55_d2_and_refutation :
     (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ}, A.IsHermitian → B.IsHermitian → ∀ (n : ℕ),
